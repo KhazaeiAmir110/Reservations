@@ -1,5 +1,3 @@
-from cProfile import label
-
 from rest_framework import serializers
 from django.utils.translation import gettext_lazy as _
 
@@ -13,6 +11,13 @@ class CompanyBackOfficeSerializer(serializers.ModelSerializer):
             'name', 'description', 'address', 'image'
         ]
 
+        extra_kwargs = {
+            'name': {'label': _('Name')},
+            'description': {'label': _('Description')},
+            'address': {'label': _('Address')},
+            'image': {'label': _('Image')}
+        }
+
 
 class ReservationBackOfficeSerializer(serializers.ModelSerializer):
     company = serializers.CharField(source='company.name', read_only=True)
@@ -24,8 +29,8 @@ class ReservationBackOfficeSerializer(serializers.ModelSerializer):
         ]
 
         extra_kwargs = {
-            'first_name': {'label': 'First Name'},
-            'last_name': {'label': 'Last Name'},
+            'first_name': {'label': _('First Name')},
+            'last_name': {'label': _('Last Name')},
             'phone_number': {'label': _("Phone Number")},
             'email': {'label': _("Email")},
             'company': {'label': _("Company")},
@@ -34,7 +39,7 @@ class ReservationBackOfficeSerializer(serializers.ModelSerializer):
         }
 
 
-class ListReservationBackOfficeSerializer(serializers.ModelSerializer):
+class ListReservationBackofficeSerializer(serializers.ModelSerializer):
     company = serializers.CharField(source='company.name')
     full_name = serializers.SerializerMethodField()
 
@@ -68,22 +73,13 @@ class PaymentBackOfficeSerializer(serializers.ModelSerializer):
             'company', 'date', 'time', 'status', 'amount'
         ]
 
-    def get_amount(self, obj):
-        try:
-            sans_config = SansConfig.objects.get(company=obj.reservation.company)
-            return sans_config.amount
-        except SansConfig.DoesNotExist:
-            return None
-
-
-class PaymentTotalBackofficeSerializer(serializers.ModelSerializer):
-    amount = serializers.SerializerMethodField()
-
-    class Meta:
-        model = Payment
-        fields = [
-            'status', 'amount'
-        ]
+        extra_kwargs = {
+            'company': {'label': _('Company')},
+            'date': {'label': _('Date')},
+            'time': {'label': _('Time')},
+            'status': {'label': _('Status')},
+            'amount': {'label': _('Amount')}
+        }
 
     def get_amount(self, obj):
         try:

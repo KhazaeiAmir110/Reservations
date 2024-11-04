@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-11-04 22:48+0330\n"
+"POT-Creation-Date: 2024-11-04 23:38+0330\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -36,39 +36,11 @@ msgstr "تایید شده"
 msgid "Companies"
 msgstr "کسب و کارها"
 
-#: models.py:36 serializers.py:31 serializers.py:50
+#: models.py:36 serializers.py:36 serializers.py:55 serializers.py:77
 #, fuzzy
 #| msgid "company"
 msgid "Company"
 msgstr "کسب و کار"
-
-#: models.py:77
-msgid "First name"
-msgstr "نام"
-
-#: models.py:78
-msgid "Last name"
-msgstr "نام خانوادگی"
-
-#: models.py:80
-msgid "Phone number"
-msgstr "شماره همراه"
-
-#: models.py:81 serializers.py:30 serializers.py:49
-msgid "Email"
-msgstr "ایمیل"
-
-#: models.py:85
-msgid "Status"
-msgstr "وضعیت"
-
-#: models.py:88 serializers.py:32 serializers.py:51
-msgid "Date"
-msgstr "تاریخ"
-
-#: models.py:89 serializers.py:33 serializers.py:52
-msgid "Time"
-msgstr "زمان"
 
 #: models.py:93
 msgid "Reservations cannot be made on holidays."
@@ -103,12 +75,54 @@ msgstr "پرداخت شد"
 msgid "Not Paid"
 msgstr "پرداخت نشد"
 
-#: serializers.py:29 serializers.py:48
-#, fuzzy
-#| msgid "Phone number"
+#: serializers.py:15
+msgid "Name"
+msgstr "اسم"
+
+#: serializers.py:16
+msgid "Description"
+msgstr "توضیحات"
+
+#: serializers.py:17
+msgid "Address"
+msgstr "آدرس"
+
+#: serializers.py:18
+msgid "Image"
+msgstr "عکس"
+
+#: serializers.py:32
+msgid "First Name"
+msgstr "نام"
+
+#: serializers.py:33
+msgid "Last Name"
+msgstr "نام خانوادگی"
+
+#: serializers.py:34 serializers.py:53
 msgid "Phone Number"
 msgstr "شماره همراه"
 
-#: serializers.py:47
+#: serializers.py:35 serializers.py:54
+msgid "Email"
+msgstr "ایمیل"
+
+#: serializers.py:37 serializers.py:56 serializers.py:78
+msgid "Date"
+msgstr "تاریخ"
+
+#: serializers.py:38 serializers.py:57 serializers.py:79
+msgid "Time"
+msgstr "زمان"
+
+#: serializers.py:52
 msgid "Full Name"
-msgstr "اسم کامل"
+msgstr "نام و نام خانوادگی"
+
+#: serializers.py:80
+msgid "Status"
+msgstr "وضعیت"
+
+#: serializers.py:81
+msgid "Amount"
+msgstr "هزینه"
