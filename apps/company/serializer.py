@@ -1,62 +1,7 @@
-from rest_framework import serializers
 from django.utils.translation import gettext_lazy as _
+from rest_framework import serializers
 
-from apps.company.models import Company, Reservation, Payment, SansConfig
-
-
-class ReservationBackOfficeSerializer(serializers.ModelSerializer):
-    company = serializers.CharField(source='company.name', read_only=True)
-
-    class Meta:
-        model = Reservation
-        fields = [
-            'first_name', 'last_name', 'phone_number', 'email', 'company', 'date', 'time'
-        ]
-
-        extra_kwargs = {
-            'first_name': {'label': _('First Name')},
-            'last_name': {'label': _('Last Name')},
-            'phone_number': {'label': _("Phone Number")},
-            'email': {'label': _("Email")},
-            'company': {'label': _("Company")},
-            'date': {'label': _("Date")},
-            'time': {'label': _("Time")},
-        }
-
-
-class ListReservationBackofficeSerializer(serializers.ModelSerializer):
-    company = serializers.CharField(source='company.name')
-    full_name = serializers.SerializerMethodField()
-
-    class Meta:
-        model = Reservation
-        fields = ['full_name', 'phone_number', 'email', 'company', 'date', 'time']
-        read_only_fields = ['full_name', 'phone_number', 'email', 'company', 'date', 'time']
-
-        extra_kwargs = {
-            'full_name': {'label': _('Full Name')},
-            'phone_number': {'label': _("Phone Number")},
-            'email': {'label': _("Email")},
-            'company': {'label': _("Company")},
-            'date': {'label': _("Date")},
-            'time': {'label': _("Time")},
-        }
-
-    def get_full_name(self, obj):
-        return f"{obj.first_name} {obj.last_name}"
-
-
-# List Filters
-class ListItemsFilterReservationsBackofficeSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = Company
-        fields = [
-            'id', 'name',
-        ]
-
-        extra_kwargs = {
-            'name': {'label': _('Name')},
-        }
+from apps.company.models import Payment, SansConfig
 
 
 class PaymentBackOfficeSerializer(serializers.ModelSerializer):
@@ -78,6 +23,23 @@ class PaymentBackOfficeSerializer(serializers.ModelSerializer):
             'status': {'label': _('Status')},
             'amount': {'label': _('Amount')}
         }
+
+    def get_amount(self, obj):
+        try:
+            sans_config = SansConfig.objects.get(company=obj.reservation.company)
+            return sans_config.amount
+        except SansConfig.DoesNotExist:
+            return None
+
+
+class PaymentTotalBackofficeSerializer(serializers.ModelSerializer):
+    amount = serializers.SerializerMethodField()
+
+    class Meta:
+        model = Payment
+        fields = [
+            'status', 'amount'
+        ]
 
     def get_amount(self, obj):
         try:
